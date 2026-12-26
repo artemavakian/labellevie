@@ -146,11 +146,11 @@ function RevealSection({
   )
 }
 
-export default function ResultsPage({ onBook, onGallery }) {
+export default function ResultsPage({ onTreatments, onGallery }) {
   return (
     <main className="results-page">
       <section className="results-intro has-golden-backdrop" data-menu-theme="dark">
-        <GoldenBackdrop />
+        <GoldenBackdrop variant="hero" />
         <div className="results-intro__topline" aria-label="Rejuvenate, restore, maintain">
           <span>Rejuvenate</span>
           <span className="results-intro__divider" aria-hidden="true" />
@@ -216,15 +216,15 @@ export default function ResultsPage({ onBook, onGallery }) {
       />
 
       <section className="results-cta has-golden-backdrop" data-menu-theme="dark">
-        <GoldenBackdrop />
+        <GoldenBackdrop variant="hero" />
         <p className="results-cta__eyebrow">Begin your story</p>
         <RevealText className="results-cta__text">
           Exceptional care, exceptional results.<br />
-          Your consultation is always free.
+          Discover treatments tailored to you.
         </RevealText>
         <div className="results-cta__actions">
           <FlowerButton className="results-cta__button" onClick={onGallery}>Full Gallery</FlowerButton>
-          <FlowerButton className="results-cta__button" onClick={onBook}>Book Now</FlowerButton>
+          <FlowerButton className="results-cta__button" onClick={onTreatments}>Treatments</FlowerButton>
         </div>
       </section>
     </main>

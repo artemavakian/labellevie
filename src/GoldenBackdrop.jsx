@@ -31,8 +31,8 @@ const EDGE = 20
 const nearEdge = (cx, cy) => cx < EDGE || cx > 100 - EDGE || cy < EDGE || cy > 100 - EDGE
 
 /* The site's drifting ground. Drop it in as the first child of a section
-   marked `has-golden-backdrop`. `gold` is the warm closing ground; `light`
-   is the ivory version of the About opening's wash. `fixed` keeps it in
+   marked `has-golden-backdrop`. `gold` is the warm closing ground; `hero` is
+   the hero film's sunlit gold, with its shaft of light; `light` is the ivory version of the About opening's wash. `fixed` keeps it in
    place behind a long page instead of stretching it down the whole length.
    `edgesOnly` keeps just the blotches around the border, leaving the middle
    clear for content. */
@@ -46,7 +46,7 @@ export default function GoldenBackdrop({ variant = 'gold', fixed = false, edgesO
     if (!backdrop || !('IntersectionObserver' in window)) return undefined
     const observer = new IntersectionObserver(([entry]) => {
       backdrop.toggleAttribute('data-paused', !entry.isIntersecting)
-    })
+    }, { rootMargin: '200px 0px' }) // Drawn again just before it scrolls in
     observer.observe(backdrop)
     return () => observer.disconnect()
   }, [])
@@ -57,6 +57,7 @@ export default function GoldenBackdrop({ variant = 'gold', fixed = false, edgesO
       className={`golden-backdrop golden-backdrop--${variant}${fixed ? ' golden-backdrop--fixed' : ''}`}
       aria-hidden="true"
     >
+      {variant === 'hero' && <span className="golden-backdrop__beam" />}
       {BLOTCHES.map(({ x, y, w, h, tone, drift, turn, time }, index) => (!edgesOnly || nearEdge(x + w / 2, y + h / 2)) && (
         <span
           key={index}

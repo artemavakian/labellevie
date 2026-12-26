@@ -580,7 +580,7 @@ export default function App() {
         )}
         {page === 'results' && (
           <ResultsPage
-            onBook={() => goTo('booking')}
+            onTreatments={() => goTo('treatments')}
             onGallery={() => goTo('gallery')}
           />
         )}

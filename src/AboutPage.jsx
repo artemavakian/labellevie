@@ -200,7 +200,7 @@ export default function AboutPage({ onResults, onTreatments }) {
 
       {/* Closing statement slides up over the team as you scroll */}
       <section className="about-page__footer has-golden-backdrop" data-menu-theme="dark">
-        <GoldenBackdrop />
+        <GoldenBackdrop variant="hero" />
         <div className="about-page__footer-copy">
           <RevealText className="about-page__bio">
             With over <span className="about-page__highlight">30 years of experience</span>, Kelly believes aesthetic treatments should leave you looking

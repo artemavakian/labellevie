@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUp, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUp, X } from 'lucide-react'
 import GoldenBackdrop from './GoldenBackdrop'
 import './GalleryPage.css'
 
@@ -41,45 +41,38 @@ const GALLERY_ITEMS = [
   .sort((a, b) => GALLERY_CATEGORY_ORDER.indexOf(a.category) - GALLERY_CATEGORY_ORDER.indexOf(b.category))
 
 const FILTERS = [
-  ['all', 'All Results'],
-  ['injectables', 'Injectables'],
+  ['all', 'All'],
   ['threads', 'PDO Threads'],
+  ['injectables', 'Injectables'],
   ['coolsculpting', 'CoolSculpting'],
   ['microneedling', 'Microneedling'],
-]
+].map(([value, label]) => [
+  value,
+  label,
+  GALLERY_ITEMS.filter(item => value === 'all' || item.category === value).length,
+])
 
 export default function GalleryPage({ onScrollTop }) {
   const [filter, setFilter] = useState('all')
   const [selectedId, setSelectedId] = useState(null)
-  const [filterOpen, setFilterOpen] = useState(false)
-  const [phone, setPhone] = useState(false)
   const [showTop, setShowTop] = useState(false)
-  const filterToggleRef = useRef(null)
+  const filtersRef = useRef(null)
 
-  // The way back up appears once the Filter control has scrolled off the
-  // top of the screen, and goes again when it's back in view.
+  // The way back up appears once the filters have scrolled off the
+  // top of the screen, and goes again when they're back in view.
   useEffect(() => {
-    const toggle = filterToggleRef.current
-    if (!toggle) return undefined
+    const filters = filtersRef.current
+    if (!filters) return undefined
     const observer = new IntersectionObserver(([entry]) => {
       setShowTop(!entry.isIntersecting && entry.boundingClientRect.top < 0)
     })
-    observer.observe(toggle)
+    observer.observe(filters)
     return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 700px)')
-    const sync = () => setPhone(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
   }, [])
 
   const selectFilter = value => {
     setFilter(value)
     setSelectedId(null)
-    setFilterOpen(false)
   }
 
   const visibleItems = useMemo(
@@ -118,70 +111,20 @@ export default function GalleryPage({ onScrollTop }) {
       <section className="gallery-content" aria-label="Before and after gallery">
         <h1 className="gallery-title">Full Gallery</h1>
 
-        <div className="gallery-filter-bar">
-          <button
-            ref={filterToggleRef}
-            className="gallery-filter-toggle"
-            type="button"
-            aria-haspopup="listbox"
-            aria-expanded={filterOpen}
-            onClick={() => setFilterOpen(open => !open)}
-          >
-            <SlidersHorizontal aria-hidden="true" />
-            Filter{filter !== 'all' ? ` · ${FILTERS.find(([value]) => value === filter)?.[1]}` : ''}
-          </button>
-
-          {/* Phones keep the floating panel; wider screens expand in flow
-              below, which is rendered as a sibling of this bar. */}
-          {phone && filterOpen && (
-            <>
-              <div
-                className="gallery-filter-scrim"
-                onClick={() => setFilterOpen(false)}
-                aria-hidden="true"
-              />
-              <div className="gallery-filter-panel" role="listbox" aria-label="Filter gallery by treatment">
-                {FILTERS.map(([value, label]) => (
-                  <button
-                    key={value}
-                    className={filter === value ? 'gallery-filter-option gallery-filter-option--active' : 'gallery-filter-option'}
-                    type="button"
-                    role="option"
-                    aria-selected={filter === value}
-                    onClick={() => selectFilter(value)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
+        <div ref={filtersRef} className="gallery-filters" role="group" aria-label="Filter gallery by treatment">
+          {FILTERS.map(([value, label, count]) => (
+            <button
+              key={value}
+              className={`gallery-filter${filter === value ? ' gallery-filter--active' : ''}`}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => selectFilter(value)}
+            >
+              <span className="gallery-filter__label">{label}</span>
+              <span className="gallery-filter__count" aria-hidden="true">{count}</span>
+            </button>
+          ))}
         </div>
-
-        {!phone && (
-          <div
-            className={filterOpen ? 'gallery-filter-list gallery-filter-list--open' : 'gallery-filter-list'}
-            role="listbox"
-            aria-label="Filter gallery by treatment"
-            aria-hidden={!filterOpen}
-          >
-            <div className="gallery-filter-list__inner">
-              {FILTERS.map(([value, label]) => (
-                <button
-                  key={value}
-                  className={filter === value ? 'gallery-filter-choice gallery-filter-choice--active' : 'gallery-filter-choice'}
-                  type="button"
-                  role="option"
-                  aria-selected={filter === value}
-                  tabIndex={filterOpen ? 0 : -1}
-                  onClick={() => selectFilter(value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
 
         <div className="gallery-grid">
           {visibleItems.map((item, index) => (
@@ -201,8 +144,6 @@ export default function GalleryPage({ onScrollTop }) {
                 />
               </button>
               <figcaption>
-                <span className="gallery-card__number">{String(index + 1).padStart(2, '0')}</span>
-                <span className="gallery-card__label">Treatment</span>
                 <span className="gallery-card__treatment">{item.treatment}</span>
               </figcaption>
             </figure>

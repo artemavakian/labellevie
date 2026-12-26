@@ -26,6 +26,43 @@
   --glow-strength: 0.4;
 }
 
+/* The hero film's own ground: a broad shaft of late sun falling across warm
+   gold, centred on the site's highlight colour (::selection, #e7b46e). The
+   light enters from the right, clear of the white text set on the left. */
+.golden-backdrop--hero {
+  --backdrop-base:
+    radial-gradient(ellipse 75% 70% at 0% 100%, rgba(190, 137, 76, 0.6), transparent 75%),
+    radial-gradient(ellipse 60% 60% at 100% 88%, rgba(196, 143, 80, 0.5), transparent 78%),
+    radial-gradient(ellipse 45% 40% at 22% 0%, rgba(200, 147, 84, 0.45), transparent 80%),
+    linear-gradient(200deg, #e9b973 0%, #dfab66 48%, #d39e5c 100%);
+  --blotch-ochre: 214, 160, 92;
+  --blotch-honey: 231, 180, 110;
+  --blotch-gold: 239, 192, 122;
+  --blotch-glow: 250, 222, 164;
+  --blotch-strength: 0.32;
+  --glow-strength: 0.22;
+}
+
+.golden-backdrop__beam {
+  position: absolute;
+  top: -8%;
+  right: -20%;
+  width: 125%;
+  height: 50%;
+  background: linear-gradient(180deg, transparent, rgba(253, 236, 194, 0.5) 26%, rgba(253, 236, 194, 0.95) 46%, rgba(250, 220, 160, 0.5) 70%, transparent);
+  -webkit-mask-image: linear-gradient(270deg, #000 25%, rgba(0, 0, 0, 0.35) 58%, transparent 92%);
+  mask-image: linear-gradient(270deg, #000 25%, rgba(0, 0, 0, 0.35) 58%, transparent 92%);
+  filter: blur(16px);
+  transform: rotate(-24deg);
+  animation: golden-backdrop-beam 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes golden-backdrop-beam {
+  from { transform: rotate(-26deg) translateY(-3%); }
+  to { transform: rotate(-21deg) translateY(5%); }
+}
+
 /* Ivory ground with pale sand and gold washes, after the About opening. */
 .golden-backdrop--light {
   --backdrop-base: linear-gradient(145deg, #fff 0%, #faf4ea 100%);
@@ -66,13 +103,17 @@
   }
 }
 
-/* Paused while off screen (GoldenBackdrop.jsx). */
-.golden-backdrop[data-paused] .golden-backdrop__blotch {
+/* Paused, and not drawn, while off screen (GoldenBackdrop.jsx), so a page
+   with two of these only ever carries the cost of one. */
+.golden-backdrop[data-paused] .golden-backdrop__blotch,
+.golden-backdrop[data-paused] .golden-backdrop__beam {
   animation-play-state: paused;
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .golden-backdrop__blotch {
+  .golden-backdrop__blotch,
+  .golden-backdrop__beam {
     animation: none;
   }
 }
@@ -86,6 +127,16 @@
 
 .has-golden-backdrop:has(> .golden-backdrop--gold) {
   text-shadow: 0 2px 22px rgba(122, 76, 28, 0.22);
+}
+
+.has-golden-backdrop:has(> .golden-backdrop--hero) {
+  text-shadow: 0 1px 20px rgba(122, 76, 28, 0.38);
+}
+
+/* The ground is the highlight colour itself, so selected text inverts. */
+.has-golden-backdrop:has(> .golden-backdrop--hero) ::selection {
+  background: #fff;
+  color: var(--lbv-gold-deep);
 }
 
 .has-golden-backdrop > :not(.golden-backdrop) {

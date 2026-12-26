@@ -954,7 +954,7 @@
     display: contents;
   }
 
-  /* Book Now (second in DOM) → first visually, above the text */
+  /* Treatments (second in DOM) → first visually, above the text */
   .results-cta__actions .results-cta__button:last-child {
     order: 1;
   }
@@ -978,7 +978,7 @@
 
 .results-intro,
 .results-cta {
-  background: #a67d51;
+  background: #dfab66;
 }
 
 .results-intro::before,
@@ -999,6 +999,17 @@
 .results-intro__divider,
 .results-intro__scroll::before {
   background: #fff;
+}
+
+/* A step heavier than the page's other small text, to hold up in white on
+   the brighter gold. */
+.results-intro__lead {
+  font-weight: 500;
+}
+
+.results-intro__scroll,
+.results-intro__count {
+  font-weight: 600;
 }
 
 .results-intro__footer {
