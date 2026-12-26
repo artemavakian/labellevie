@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useLabelSweep } from './FlowerButton'
+import FlowerButton from './FlowerButton'
 import GoldenBackdrop from './GoldenBackdrop'
 import { viewportScale } from './viewportScale'
 import RevealText from './RevealText'
@@ -1102,8 +1102,6 @@ export default function TreatmentPage({ treatmentKey, onBook }) {
   const data = TREATMENTS_DATA[treatmentKey]
   const bgImage = TREATMENT_IMAGES[treatmentKey] ?? null
   const bgRef = useRef(null)
-  const ctaLabelRef = useRef(null)
-  const sweepCta = useLabelSweep(ctaLabelRef)
 
   useEffect(() => {
     const el = bgRef.current
@@ -1199,23 +1197,12 @@ export default function TreatmentPage({ treatmentKey, onBook }) {
       {/* Closing call, full width on the golden ground like the ends of the
           About and Real Results pages. */}
       <section className="tx-contact has-golden-backdrop" data-menu-theme="dark" aria-label="Get in touch">
-        <GoldenBackdrop />
-        <p className="tx-contact__kicker">Let&apos;s talk you</p>
-        <button
-          className="tx-contact__cta"
-          type="button"
-          onClick={onBook}
-          onPointerEnter={event => event.pointerType === 'mouse' && sweepCta(true)}
-          onPointerLeave={event => event.pointerType === 'mouse' && sweepCta(false)}
-          onFocus={event => event.currentTarget.matches(':focus-visible') && sweepCta(true)}
-          onBlur={() => sweepCta(false)}
-        >
-          <span ref={ctaLabelRef} className="tx-contact__cta-label sweep-label">Get in Touch</span>
-          <span className="tx-contact__cta-flower" aria-hidden="true" />
-        </button>
+        <GoldenBackdrop variant="hero" />
+        <RevealText as="h2" className="tx-contact__heading">Let’s talk you.</RevealText>
         <p className="tx-contact__tagline">
           Schedule your free consultation or connect with our specialists for any questions or concerns.
         </p>
+        <FlowerButton className="tx-contact__button" onClick={onBook}>Get in Touch</FlowerButton>
       </section>
 
     </main>

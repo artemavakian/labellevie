@@ -41,22 +41,6 @@ export function sweepTimeline(paint) {
     .to(sweep, { show: 1, duration: HOVER.sweepIn, ease: 'none', onUpdate: draw }, HOVER.duration - HOVER.sweepIn)
 }
 
-/* The sweep for any HTML label carrying the `sweep-label` class: returns a
-   hover(on) to call from its pointer handlers. */
-export function useLabelSweep(labelRef) {
-  const timelineRef = useRef(null)
-  useEffect(() => () => timelineRef.current?.kill(), [])
-  return on => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    timelineRef.current ??= sweepTimeline(({ hide, show }) => {
-      labelRef.current?.style.setProperty('--hide', hide)
-      labelRef.current?.style.setProperty('--show', show)
-    })
-    if (on) timelineRef.current.play()
-    else timelineRef.current.reverse()
-  }
-}
-
 /* A label with a small flower to its left. `pill` is the hero's white pill,
    its label cut out of the fill so whatever is behind shows through; `plain`
    is white text with a white flower, sized by the font-size it's given.

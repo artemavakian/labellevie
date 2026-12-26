@@ -556,10 +556,10 @@
 }
 
 /* ── Closing call ───────────────────────────────────────────────────
-   A golden panel, centred, that rides up over the foot of the white card:
-   the card keeps a short stretch of blank white below its content, and the
-   panel overlaps its bottom edge. Below it, only the treatment image. On
-   hover the call sweeps out and back in while its flower turns. */
+   A panel of the hero's golden ground, centred, that rides up over the foot
+   of the white card: the card keeps a short stretch of blank white below its
+   content, and the panel overlaps its bottom edge. Below it, only the
+   treatment image. */
 .tx-page {
   --tx-contact-overlap: clamp(28px, calc(3 * var(--vw)), 44px);
 }
@@ -578,7 +578,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, calc(2.2 * var(--vw)), 30px);
   margin: calc(-1 * var(--tx-contact-overlap)) 0 clamp(56px, calc(7 * var(--vw)), 110px);
   padding: clamp(48px, calc(5 * var(--vw)), 76px) clamp(28px, calc(4 * var(--vw)), 64px);
   box-shadow: 0 30px 80px rgba(46, 29, 10, 0.22);
@@ -586,58 +585,22 @@
   text-align: center;
 }
 
-.tx-contact__kicker {
+.tx-contact__heading {
   margin: 0;
-  font: 600 0.68rem / 1.2 var(--lbv-sans);
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-}
-
-.tx-contact__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.2em;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: 200 clamp(3rem, calc(6.2 * var(--vw)), 6.4rem) / 0.95 var(--lbv-display);
+  font: 200 clamp(3rem, calc(6.6 * var(--vw)), 6.8rem) / 0.95 var(--lbv-display);
   letter-spacing: -0.06em;
-  text-shadow: inherit;
-}
-
-.tx-contact__cta-flower {
-  width: 0.36em;
-  height: 0.36em;
-  flex-shrink: 0;
-  background-color: currentColor;
-  -webkit-mask: url('/flowericon.webp') center / contain no-repeat;
-  mask: url('/flowericon.webp') center / contain no-repeat;
-  transition: transform 900ms var(--lbv-ease);
-}
-
-.tx-contact__cta:focus-visible {
-  outline: 1px solid currentColor;
-  outline-offset: 10px;
-}
-
-.tx-contact__cta:focus-visible .tx-contact__cta-flower {
-  transform: rotate(180deg);
-}
-
-@media (hover: hover) {
-  .tx-contact__cta:hover .tx-contact__cta-flower {
-    transform: rotate(180deg);
-  }
 }
 
 .tx-contact__tagline {
-  max-width: 38ch;
-  margin: 0;
-  font: 300 clamp(0.92rem, calc(1.1 * var(--vw)), 1.05rem) / 1.75 var(--lbv-sans);
-  letter-spacing: 0.02em;
+  max-width: 44ch;
+  margin: clamp(18px, calc(1.8 * var(--vw)), 28px) 0 clamp(36px, calc(3.4 * var(--vw)), 54px);
+  font: 500 clamp(0.92rem, calc(1.1 * var(--vw)), 1.05rem) / 1.7 var(--lbv-sans);
+  text-wrap: balance;
+}
+
+/* The size of the About page's closing buttons. */
+.tx-contact__button {
+  font-size: clamp(16px, calc(1.4 * var(--vw)), 20px);
 }
 
 @media (max-width: 700px) {
@@ -645,15 +608,5 @@
     width: calc(100% - 32px);
     min-height: 0;
     padding: 64px 22px 70px;
-  }
-
-  .tx-contact__cta {
-    font-size: clamp(2.8rem, calc(13 * var(--vw)), 4rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tx-contact__cta-flower {
-    transition: none;
   }
 }
